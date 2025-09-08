@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSE FOURTEEN FOREVER FOOTBALL DRAFT</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom styles for animations and specific elements */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #e2f0d9; /* Lighter green for field theme */
+        color: #333;
+        animation: fadeIn 1s ease-in-out;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1400px;
+        padding: 2rem;
+        box-sizing: border-box;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .main-container {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
+      }
+
+      /* Enhanced Player List Card for Football Field Theme */
+      .player-list-card {
+        background-color: #2c6e49; /* Darker, more vibrant green for field */
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        animation: scaleIn 0.5s ease-out forwards;
+        opacity: 0;
+        width: 100%;
+        max-width: 400px;
+        color: white; /* Text color for better contrast */
+        position: relative;
+        overflow: hidden;
+        border: 5px solid white; /* White field border */
+      }
+
+      /* Subtle diagonal lines for field effect */
+      .player-list-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+        z-index: 0;
+        opacity: 0.1;
+      }
+
+      .player-list-card .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .category-group {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+      }
+
+      .team-section {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        width: 100%;
+      }
+
+      .table-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: scaleIn 0.5s ease-out forwards;
+        opacity: 0;
+      }
+
+      .table-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Delay the animation for each card */
+      .player-list-card {
+        animation-delay: 0.2s;
+      }
+      .table-card:nth-child(1) {
+        animation-delay: 0.4s;
+      }
+      .table-card:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .table-card:nth-child(3) {
+        animation-delay: 0.8s;
+      }
+      .table-card:nth-child(4) {
+        animation-delay: 1s;
+      }
+
+      .glow-text {
+        animation: glow 1.5s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 5px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        to {
+          text-shadow: 0 0 10px rgba(72, 255, 0, 0.5),
+            0 0 20px rgba(4, 255, 0, 0.5);
+        }
+      }
+
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      thead th {
+        background-color: #2c3e50;
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+      }
+
+      tbody tr:nth-child(odd) {
+        background-color: #f9fafb;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #eef1f5;
+      }
+
+      tbody tr:hover {
+        background-color: #c9e2ff;
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+      }
+
+      tbody td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .team-info {
+        @apply flex flex-col items-center justify-center p-4 rounded-t-lg;
+      }
+
+      /* Custom modal for messages */
+      .message-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 1.5rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        display: none;
+        text-align: center;
+      }
+      .message-modal p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 flex flex-col items-center py-12 px-4">
+    <h1
+      class="text-4xl md:text-5xl font-extrabold text-green-700 mb-12 text-center glow-text"
+    >
+      CSE FOURTEEN FOREVER INTRA INTAKE FOOTBALL TOURNAMENT DRAFT
+    </h1>
+    <!-- Main Content Container -->
+    <div class="main-container">
+      <!-- Player List Section (Left Side) -->
+      <div class="player-list-card flex-shrink-0 mb-8 md:mb-0">
+        <div class="content">
+          <h2 class="text-3xl font-bold text-white mb-4 text-center">
+            Player List
+          </h2>
+          <div class="space-y-6 text-gray-200">
+            <!-- Forwards -->
+            <div>
+              <h3 class="text-xl font-semibold text-white">FORWARD/STRIKER</h3>
+              <div class="mt-2 space-y-4">
+                <!-- Category A -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY A:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>RUHAN (CF)</li>
+                    <li>FAYSHAL (CF)</li>
+                    <li>SAKIB (LW)</li>
+                    <li>PROVASH (RW)</li>
+                  </ul>
+                </div>
+                <!-- Category B -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY B:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>FERDOUS (SS)</li>
+                    <li>RASHEL (SS)</li>
+                    <li>FUAD (RW)</li>
+                    <li>ATIK (LW)</li>
+                    <li>RAHAT (RW)</li>
+                  </ul>
+                </div>
+                <!-- Category C -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY C:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>TANZIM (CF)</li>
+                    <li>DULAL (LW)</li>
+                    <li>MAHAMUDUL (RW)</li>
+                    <li>NUMAN (SS)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Midfielders -->
+            <div>
+              <h3 class="text-xl font-semibold text-white">MIDFIELDERS</h3>
+              <div class="mt-2 space-y-4">
+                <!-- Category A -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY A:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>TUHIN (AM)</li>
+                    <li>SHISHIR (RM)</li>
+                    <li>ARIYAN (LM)</li>
+                    <li>BIPUL (AM)</li>
+                  </ul>
+                </div>
+                <!-- Category B -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY B:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>NOOR (CM)</li>
+                    <li>MORSALIN (LM)</li>
+                    <li>BORHAN (RM)</li>
+                    <li>HABIB (DM)</li>
+                  </ul>
+                </div>
+                <!-- Category C -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY C:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>SABBIR (LWB)</li>
+                    <li>ESTIYAK (RWB)</li>
+                    <li>SHIMANTO (CM)</li>
+                    <li>PRINCE (CM)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Defenders -->
+            <div>
+              <h3 class="text-xl font-semibold text-white">DEFENDERS</h3>
+              <div class="mt-2 space-y-4">
+                <!-- Category A -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY A:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>ANUPAM (CB)</li>
+                    <li>FAZLE (CB)</li>
+                    <li>MANNA (CB)</li>
+                    <li>BIJOY (CB)</li>
+                  </ul>
+                </div>
+                <!-- Category B -->
+                <div class="category-group">
+                  <p class="font-medium text-lg">CATEGORY B:</p>
+                  <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>DIBOS (LB)</li>
+                    <li>BINOY (RB)</li>
+                    <li>NIPUN (CB)</li>
+                    <li>SAFAYET (LB)</li>
+                    <li>ISMAIL (RB)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goalkeepers -->
+            <div>
+              <h3 class="text-xl font-semibold text-white">GOALKEEPERS</h3>
+              <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                <li>MUBASSHIR</li>
+                <li>RIYAD</li>
+                <li>LABIB</li>
+                <li>RAKIB</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Content -->
+      <div class="flex-grow flex flex-col items-center">
+        <!-- Main Title -->
+        <!-- <h1 class="text-4xl md:text-5xl font-extrabold text-blue-700 mb-12 text-center glow-text">
+                CSE FOURTEEN FOREVER INTRA INTAKE FOOTBALL TOURNAMENT DRAFT
+            </h1> -->
+
+        <!-- Player Input Form -->
+        <div class="bg-white p-6 rounded-xl shadow-lg mb-8 w-full max-w-lg">
+          <h2 class="text-2xl font-bold text-green-800 glow-text mb-4 text-center">
+            Select Player
+          </h2>
+          <form id="playerForm" class="space-y-4">
+            <div>
+              <label
+                for="teamName"
+                class="block text-sm font-medium text-gray-700"
+                >Select Team</label
+              >
+              <select
+                id="teamName"
+                name="teamName"
+                class="mt-1 block w-full rounded-md border-2 border-green-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2"
+              >
+                <option value="ghhamjhoraStrikers">ঘামঝরা Strikers</option>
+                <option value="offsideKings">অফসাইড Kings</option>
+                <option value="golkhourFC">গোলখোর Football Club</option>
+                <option value="fatfatiUnited">ফাটাফাটি United</option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="playerName"
+                class="block text-sm font-medium text-gray-700"
+                >Player Name</label
+              >
+              <input
+                type="text"
+                id="playerName"
+                name="playerName"
+                required
+                class="mt-1 block w-full rounded-md border-2 border-green-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2"
+              />
+            </div>
+            <div>
+              <label
+                for="position"
+                class="block text-sm font-medium text-gray-700"
+                >Position</label
+              >
+              <input
+                type="text"
+                id="position"
+                name="position"
+                required
+                class="mt-1 block w-full rounded-md border-2 border-green-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2"
+              />
+            </div>
+            <div>
+              <label for="price" class="block text-sm font-medium text-gray-700"
+                >Price</label
+              >
+              <input
+                type="text"
+                id="price"
+                name="price"
+                required
+                class="mt-1 block w-full rounded-md border-2 border-green-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition duration-300 font-semibold"
+            >
+              Assign Player
+            </button>
+          </form>
+        </div>
+
+        <!-- Custom message modal -->
+        <div id="messageModal" class="message-modal">
+          <p id="messageText"></p>
+        </div>
+
+        <!-- Teams Container -->
+        <div class="container mx-auto flex flex-wrap justify-center gap-8">
+          <!-- Team 1: ঘামঝরা Strikers -->
+          <div class="table-card w-full md:w-[45%] lg:w-[45%]">
+            <div
+              class="team-info bg-gradient-to-r from-blue-500 to-purple-600 text-white mb-6"
+            >
+              <img
+                src="assets//ghmajhora.png"
+                alt="ঘামঝরা Strikers Logo"
+                class="w-20 h-20 mb-2 rounded-full border-4 border-white"
+              />
+              <h2 class="text-3xl font-bold">ঘামঝরা Strikers</h2>
+            </div>
+            <table id="ghhamjhoraStrikersTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Player data will be inserted here -->
+              </tbody>
+            </table>
+            <div class="mt-4 text-center text-sm font-semibold text-gray-700">
+              <p>Team Manager: Shithi Rani Roy</p>
+              <p>Team Coach: Afsana Mimi</p>
+            </div>
+          </div>
+
+          <!-- Team 2: অফসাইড Kings -->
+          <div class="table-card w-full md:w-[45%] lg:w-[45%]">
+            <div
+              class="team-info bg-gradient-to-r from-red-500 to-yellow-600 text-white mb-6"
+            >
+              <img
+                src="/assets//offside.png"
+                alt="অফসাইড Kings Logo"
+                class="w-20 h-20 mb-2 rounded-full border-4 border-white"
+              />
+              <h2 class="text-3xl font-bold">অফসাইড Kings</h2>
+            </div>
+            <table id="offsideKingsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Player data will be inserted here -->
+              </tbody>
+            </table>
+            <div class="mt-4 text-center text-sm font-semibold text-gray-700">
+              <p>Team Manager: Shakila Alam Aishy</p>
+              <p>Team Coach: Muhtarima Mohona</p>
+            </div>
+          </div>
+
+          <!-- Team 3: গোলখোর Football Club -->
+          <div class="table-card w-full md:w-[45%] lg:w-[45%]">
+            <div
+              class="team-info bg-gradient-to-r from-orange-500 to-pink-600 text-white mb-6"
+            >
+              <img
+                src="/assets/goalkhor.png"
+                alt="গোলখোর Football Club Logo"
+                class="w-20 h-20 mb-2 rounded-full border-4 border-white"
+              />
+              <h2 class="text-3xl font-bold">গোলখোর Football Club</h2>
+            </div>
+            <table id="golkhourFCTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Player data will be inserted here -->
+              </tbody>
+            </table>
+            <div class="mt-4 text-center text-sm font-semibold text-gray-700">
+              <p>Team Manager: Mst. Maniza Kadrin Mira</p>
+              <p>Team Coach: Marzia Diya Khan</p>
+            </div>
+          </div>
+
+          <!-- Team 4: ফাটাফাটি United -->
+          <div class="table-card w-full md:w-[45%] lg:w-[45%]">
+            <div
+              class="team-info bg-gradient-to-r from-green-500 to-teal-600 text-white mb-6"
+            >
+              <img
+                src="/assets//fatafati.png"
+                alt="ফাটাফাটি United Logo"
+                class="w-20 h-20 mb-2 rounded-full border-4 border-white"
+              />
+              <h2 class="text-3xl font-bold">ফাটাফাটি United</h2>
+            </div>
+            <table id="fatfatiUnitedTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Player data will be inserted here -->
+              </tbody>
+            </table>
+            <div class="mt-4 text-center text-sm font-semibold text-gray-700">
+              <p>Team Manager: Samanta Bushra</p>
+              <p>Team Coach: Rimti Karmakar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript for form handling and local storage -->
+    <script>
+      // Use an object to map team keys to their table body IDs
+      const teamTables = {
+        ghhamjhoraStrikers: document
+          .getElementById("ghhamjhoraStrikersTable")
+          .getElementsByTagName("tbody")[0],
+        offsideKings: document
+          .getElementById("offsideKingsTable")
+          .getElementsByTagName("tbody")[0],
+        golkhourFC: document
+          .getElementById("golkhourFCTable")
+          .getElementsByTagName("tbody")[0],
+        fatfatiUnited: document
+          .getElementById("fatfatiUnitedTable")
+          .getElementsByTagName("tbody")[0],
+      };
+
+      // Function to show a custom message modal
+      const showMessage = (message) => {
+        const modal = document.getElementById("messageModal");
+        const messageText = document.getElementById("messageText");
+        messageText.textContent = message;
+        modal.style.display = "block";
+        setTimeout(() => {
+          modal.style.display = "none";
+        }, 3000);
+      };
+
+      // Function to render a single player row
+      const renderPlayerRow = (tableBody, player) => {
+        const newRow = tableBody.insertRow();
+        newRow.innerHTML = `
+                <td>${player.name}</td>
+                <td>${player.position}</td>
+                <td>${player.price}</td>
+            `;
+      };
+
+      // Function to load data from local storage on page load
+      const loadDataFromLocalStorage = () => {
+        for (const teamKey in teamTables) {
+          const teamData = JSON.parse(localStorage.getItem(teamKey)) || [];
+          teamData.forEach((player) => {
+            renderPlayerRow(teamTables[teamKey], player);
+          });
+        }
+      };
+
+      // Function to handle form submission
+      const handleFormSubmit = (event) => {
+        event.preventDefault();
+
+        const form = event.target;
+        const teamKey = form.teamName.value;
+        const newPlayer = {
+          name: form.playerName.value,
+          position: form.position.value,
+          price: form.price.value,
+        };
+
+        // Get existing data, add new player, and save back to local storage
+        const teamData = JSON.parse(localStorage.getItem(teamKey)) || [];
+        if (teamData.length < 9) {
+          teamData.push(newPlayer);
+          localStorage.setItem(teamKey, JSON.stringify(teamData));
+
+          // Render the new player row
+          renderPlayerRow(teamTables[teamKey], newPlayer);
+        } else {
+          showMessage(`The team is full. It can't have more than 9 players.`);
+        }
+
+        // Reset the form after submission
+        form.reset();
+      };
+
+      // Set up event listener for the form
+      document
+        .getElementById("playerForm")
+        .addEventListener("submit", handleFormSubmit);
+
+      // Load data when the page is fully loaded
+      window.onload = loadDataFromLocalStorage;
+
+      // Note: For a real-world, multi-user application, using a database like Firestore
+      // would be a better solution than localStorage, as it allows data to be
+      // shared and saved across different devices and browsers.
+    </script>
+  </body>
+</html>
